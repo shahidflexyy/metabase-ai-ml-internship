@@ -66,3 +66,19 @@
   - `order_month` = month extracted from `date` (seasonal trend grouping)
 - **Day 4 (`notebooks/scaling.ipynb`, `data/scaled_dataset.csv`):** Compared `StandardScaler` and `MinMaxScaler` distributions before and after scaling. Confirmed Metabase does not perform ML feature scaling internally (BI/SQL engine on JVM/Clojure), so scaling is handled in Python.
 - **Day 5 (`preprocessing/pipeline.py`, `data/processed_dataset.csv`):** Built a reusable, callable Python pipeline (`preprocess_dataset`) combining missing-value handling, feature engineering, and scaling into a single end-to-end step (output shape: `120 x 25`, `0` nulls).
+
+## Week 2: Feature Engineering, Preprocessing & Saved Questions
+- **Screenshots:** `docs/` (3 Week 2 screenshots pushed in commit `fde0c42`)
+- **Collection / Pipeline:** Saved 5 GUI-built questions in Shahid Afridi's Personal Collection (`Avg Order Value by Source (Pivot)`, `Monthly Revenue Trend (Line)`, `Order Share by Category (Pie)`, `High-Value Orders by Quarter (Filtered)`, `Revenue by Product Category (Bar)`) and produced `data/processed_dataset.csv` (`120 x 25`, `0` nulls) via `preprocessing/pipeline.py`.
+- **3 Observations:**
+  1. Median/mode imputation and engineered features (`net_revenue`, `is_high_rating`, `order_month`) eliminated missing values before scaling.
+  2. Metabase's JVM/Clojure query engine does not perform ML feature scaling internally, keeping `StandardScaler` and `MinMaxScaler` workflows in Python.
+  3. Organizing all 5 GUI chart types in one collection makes it straightforward to compare category share, quarterly filters, and average order value.
+
+## Week 3: ML Models, Evaluation & Enhancement Plan
+- **Artifacts:** `models/train_week3.py`, `models/results.csv`, `models/linear_predictions.csv`, `data/scored_records.csv`, `models/decision_tree_rules.txt`, `models/feature_importances.png`, `models/best_model.pkl`, `models/model_card.md`, `docs/enhancement_plan.md` (commit `2b94518`)
+- **Models:** Trained `LinearRegression` (`R² = 0.7910`, `MAE = 434.7773`, `RMSE = 542.8087`), balanced `LogisticRegression` (`ROC-AUC = 0.9583`, `88%` accuracy), `DecisionTreeClassifier` (`max_depth=4`, `ROC-AUC = 0.9167`), and tuned `RandomForestRegressor` (`n_estimators=50`, 3-fold CV `R² = 0.9128`, Test `R² = 0.9637`, `MAE = 156.1460`, `RMSE = 226.3159`).
+- **3 Observations:**
+  1. The tuned Random Forest model reduced RMSE from `542.81` to `226.32` (`+0.1727` R² over the Linear Regression baseline).
+  2. Balanced Logistic Regression separated high-value records reliably (`ROC-AUC = 0.9583`), providing a clean probability column (`predicted_prob_high`) for Metabase scoring.
+  3. Exporting `max_depth=4` tree rules and feature importances bridges model behavior with business filters planned in `docs/enhancement_plan.md`.
