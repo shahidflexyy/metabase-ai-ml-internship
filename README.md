@@ -67,18 +67,53 @@
 - **Day 4 (`notebooks/scaling.ipynb`, `data/scaled_dataset.csv`):** Compared `StandardScaler` and `MinMaxScaler` distributions before and after scaling. Confirmed Metabase does not perform ML feature scaling internally (BI/SQL engine on JVM/Clojure), so scaling is handled in Python.
 - **Day 5 (`preprocessing/pipeline.py`, `data/processed_dataset.csv`):** Built a reusable, callable Python pipeline (`preprocess_dataset`) combining missing-value handling, feature engineering, and scaling into a single end-to-end step (output shape: `120 x 25`, `0` nulls).
 
-## Week 2: Feature Engineering, Preprocessing & Saved Questions
-- **Screenshots:** `docs/` (3 Week 2 screenshots pushed in commit `fde0c42`)
-- **Collection / Pipeline:** Saved 5 GUI-built questions in Shahid Afridi's Personal Collection (`Avg Order Value by Source (Pivot)`, `Monthly Revenue Trend (Line)`, `Order Share by Category (Pie)`, `High-Value Orders by Quarter (Filtered)`, `Revenue by Product Category (Bar)`) and produced `data/processed_dataset.csv` (`120 x 25`, `0` nulls) via `preprocessing/pipeline.py`.
-- **3 Observations:**
-  1. Median/mode imputation and engineered features (`net_revenue`, `is_high_rating`, `order_month`) eliminated missing values before scaling.
-  2. Metabase's JVM/Clojure query engine does not perform ML feature scaling internally, keeping `StandardScaler` and `MinMaxScaler` workflows in Python.
-  3. Organizing all 5 GUI chart types in one collection makes it straightforward to compare category share, quarterly filters, and average order value.
+## Week 2 Day 1: Exploratory Data Analysis
+Notebook: notebooks/week2_day1_eda.ipynb
+Dataset: data/sample_dataset.csv (120 rows, 10 columns).
+Summary: Inspected shape, data types, missing values, numeric distributions, and correlation matrix; recorded 3 key observations.
 
-## Week 3: ML Models, Evaluation & Enhancement Plan
-- **Artifacts:** `models/train_week3.py`, `models/results.csv`, `models/linear_predictions.csv`, `data/scored_records.csv`, `models/decision_tree_rules.txt`, `models/feature_importances.png`, `models/best_model.pkl`, `models/model_card.md`, `docs/enhancement_plan.md` (commit `2b94518`)
-- **Models:** Trained `LinearRegression` (`R² = 0.7910`, `MAE = 434.7773`, `RMSE = 542.8087`), balanced `LogisticRegression` (`ROC-AUC = 0.9583`, `88%` accuracy), `DecisionTreeClassifier` (`max_depth=4`, `ROC-AUC = 0.9167`), and tuned `RandomForestRegressor` (`n_estimators=50`, 3-fold CV `R² = 0.9128`, Test `R² = 0.9637`, `MAE = 156.1460`, `RMSE = 226.3159`).
-- **3 Observations:**
-  1. The tuned Random Forest model reduced RMSE from `542.81` to `226.32` (`+0.1727` R² over the Linear Regression baseline).
-  2. Balanced Logistic Regression separated high-value records reliably (`ROC-AUC = 0.9583`), providing a clean probability column (`predicted_prob_high`) for Metabase scoring.
-  3. Exporting `max_depth=4` tree rules and feature importances bridges model behavior with business filters planned in `docs/enhancement_plan.md`.
+## Week 2 Day 2: Missing-Value Handling
+Output: data/cleaned_dataset.csv
+Strategy: Applied median imputation for numeric columns and mode imputation for categorical columns.
+Verification: Confirmed 0 nulls across all columns.
+
+## Week 2 Day 3: Feature Engineering
+Notebook: notebooks/feature_engineering.ipynb
+Derived Features (3):
+- net_revenue = revenue * (1 - discount) (realized revenue after discounts)
+- is_high_rating = 1 if customer_rating >= 4.0 else 0 (binary satisfaction flag)
+- order_month = month extracted from date (seasonal trend grouping)
+
+## Week 2 Day 4: Feature Scaling Comparison
+Notebook: notebooks/scaling.ipynb
+Output: data/scaled_dataset.csv
+Finding: Compared StandardScaler and MinMaxScaler distributions before and after scaling. Confirmed Metabase does not perform ML feature scaling internally (JVM/Clojure BI/SQL engine), so scaling remains in Python.
+
+## Week 2 Day 5: Preprocessing Pipeline & Saved Questions
+Pipeline: preprocessing/pipeline.py (preprocess_dataset)
+Output: data/processed_dataset.csv (120 x 25, 0 nulls)
+Collection & Screenshots: Saved 5 GUI-built questions in Shahid Afridi's Personal Collection (Avg Order Value by Source (Pivot), Monthly Revenue Trend (Line), Order Share by Category (Pie), High-Value Orders by Quarter (Filtered), Revenue by Product Category (Bar)) with 3 screenshots in docs/ (commit fde0c42).
+
+## Week 3 Day 1: Linear Regression Baseline
+Script: models/train_week3.py
+Output: models/linear_predictions.csv, models/results.csv
+Metrics: Trained LinearRegression on numeric features from data/sample_dataset.csv (R² = 0.7910, MAE = 434.7773, RMSE = 542.8087).
+
+## Week 3 Day 2: Logistic Regression & Scoring
+Output: data/scored_records.csv (updated models/results.csv)
+Model: LogisticRegression(class_weight="balanced") on binary high-value order target.
+Metrics: ROC-AUC = 0.9583, 88% accuracy; scored all records with predicted_class and predicted_prob_high.
+
+## Week 3 Day 3: Decision Tree Rules & Importances
+Outputs: models/decision_tree_rules.txt, models/feature_importances.png
+Model: DecisionTreeClassifier(max_depth=4) with exported rules and feature importance bar chart.
+Metrics: ROC-AUC = 0.9167.
+
+## Week 3 Day 4: Random Forest Tuning & Model Card
+Outputs: models/best_model.pkl, models/model_card.md, models/results.csv
+Tuning: Evaluated n_estimators in [50, 100, 200] with 3-fold CV (best CV R² = 0.9128 at n_estimators=50).
+Metrics: Test R² = 0.9637, MAE = 156.1460, RMSE = 226.3159 (+0.1727 R² and -316.49 RMSE vs. Linear Regression baseline).
+
+## Week 3 Day 5: Enhancement Plan & Full Scoring
+Output: docs/enhancement_plan.md (commit 2b94518)
+Plan: Documented the Week 4 AI/ML enhancement to integrate Random Forest revenue predictions and high-value order probabilities into Metabase KPIs.
