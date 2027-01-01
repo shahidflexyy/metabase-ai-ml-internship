@@ -29,6 +29,7 @@
 - **NumPy usage:** Used in our Python preprocessing and ML pipeline for vectorized array operations, scaling, and numerical feature transformations (Metabase itself runs on the JVM/Clojure).
 
 ```text
+```text
 +-------------------+      +------------------------+      +-----------------------+
 |   Raw CSV Data    | ---> |  Python Pipeline       | ---> |  Metabase (Port 3000) |
 |  (data/*.csv)     |      |  (NumPy / Pandas / ML) |      |  H2 / Connected DB    |
@@ -39,6 +40,8 @@
                                                            |  Dashboards, Charts   |
                                                            |  & Predictive KPIs    |
                                                            +-----------------------+
+
+```
 
 ## Week 1 Day 4: Sample Dataset Documentation
 - **Name:** `data/sample_dataset.csv`
