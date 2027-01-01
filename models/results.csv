@@ -1,0 +1,5 @@
+day,model,task,r2_or_auc,mae,rmse,notes
+Day 1,LinearRegression,regression,0.791,434.7773,542.8087,revenue
+Day 2,LogisticRegression,classification,0.9583,,,revenue>1225.59
+Day 3,DecisionTree,classification,0.9167,,,max_depth=4
+Day 4,RandomForest(n=50),regression,0.9637,156.146,226.3159,cv_r2=0.9128

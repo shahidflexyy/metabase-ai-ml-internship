@@ -1,0 +1,28 @@
+|--- units <= 13.50
+|   |--- unit_price <= 154.58
+|   |   |--- customer_rating <= 2.85
+|   |   |   |--- customer_rating <= 2.75
+|   |   |   |   |--- class: 0
+|   |   |   |--- customer_rating >  2.75
+|   |   |   |   |--- class: 1
+|   |   |--- customer_rating >  2.85
+|   |   |   |--- class: 0
+|   |--- unit_price >  154.58
+|   |   |--- units <= 6.50
+|   |   |   |--- customer_rating <= 2.65
+|   |   |   |   |--- class: 1
+|   |   |   |--- customer_rating >  2.65
+|   |   |   |   |--- class: 0
+|   |   |--- units >  6.50
+|   |   |   |--- class: 1
+|--- units >  13.50
+|   |--- unit_price <= 52.90
+|   |   |--- class: 0
+|   |--- unit_price >  52.90
+|   |   |--- discount <= 0.03
+|   |   |   |--- units <= 18.00
+|   |   |   |   |--- class: 0
+|   |   |   |--- units >  18.00
+|   |   |   |   |--- class: 1
+|   |   |--- discount >  0.03
+|   |   |   |--- class: 1
