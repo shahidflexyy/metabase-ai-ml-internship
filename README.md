@@ -39,3 +39,9 @@
                                                            |  Dashboards, Charts   |
                                                            |  & Predictive KPIs    |
                                                            +-----------------------+
+
+## Week 1 Day 4: Sample Dataset Documentation
+- **Name:** `data/sample_dataset.csv`
+- **Source:** Synthetically generated via Python (`csv` + `random`, seed 42) for local Metabase analytics.
+- **Rows:** 120
+- **Columns (10):** `order_id`, `date`, `region`, `category`, `channel`, `units`, `unit_price`, `revenue`, `discount`, `customer_rating`
