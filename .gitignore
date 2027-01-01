@@ -1,0 +1,7 @@
+metabase.jar
+metabase.db.*
+venv/
+plugins/
+__pycache__/
+*.pyc
+.DS_Store
